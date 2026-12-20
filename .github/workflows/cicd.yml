@@ -6,4 +6,4 @@ on:
 
 jobs:
   create-release:
-    uses: create-release/release.yml@v0.0.5
+    uses: ./.github/workflows/create-release.yml
