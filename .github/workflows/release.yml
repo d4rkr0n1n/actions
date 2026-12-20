@@ -25,6 +25,7 @@ jobs:
           echo "Current tags:"
           git fetch --tags
           git tag --sort=committerdate
+          pwd
           echo "version=$(git tag --sort=committerdate | tail -n 1)" >> $GITHUB_OUTPUT
       - name: Create Release
         env:
