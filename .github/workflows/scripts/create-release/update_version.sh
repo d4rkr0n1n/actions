@@ -1,5 +1,6 @@
 #!/bin/bash
-if [ -z "$(git tag --sort=committerdate)" ]; then
+git tag --sort=committerdate
+if [ $? -eq 0 ]; then
   git tag v0.0.0
 fi
 git fetch --tags
