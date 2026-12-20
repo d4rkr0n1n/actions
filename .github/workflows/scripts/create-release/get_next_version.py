@@ -1,5 +1,7 @@
 import sys
 def increment_version(version):
+    if not version:
+        return "v0.0.0"
     version_without_v=version.strip('v')
     numeric_version=int(''.join(version_without_v.split('.')))
     next_numeric_version=numeric_version+1
