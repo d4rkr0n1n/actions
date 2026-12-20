@@ -5,7 +5,7 @@ on:
 
 env:
   REFS: refs/heads/main
-  URL: https://raw.githubusercontent.com/d4rkr0n1n/actions/${REFS}/.github/workflows/scripts/create-release/
+  URL: https://raw.githubusercontent.com/d4rkr0n1n/actions/$REFS/.github/workflows/scripts/create-release/
 
 jobs:
   create-release:
