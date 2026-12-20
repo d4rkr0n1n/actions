@@ -14,13 +14,13 @@ jobs:
       - name: Update Version
         id: version
         run: |
-          curl -o update_version.sh https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/tags/v0.0.8/.github/workflows/scripts/create-release/update_version.sh
-          curl -o get_next_version.py https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/tags/v0.0.8/.github/workflows/scripts/create-release/get_next_version.py
+          curl -o update_version.sh https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/heads/main/.github/workflows/scripts/create-release/update_version.sh
+          curl -o get_next_version.py https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/heads/main/.github/workflows/scripts/create-release/get_next_version.py
           bash update_version.sh
       - name: Create Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          curl -o create_release.sh https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/tags/v0.0.8/.github/workflows/scripts/create-release/create_release.sh
+          curl -o create_release.sh https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/heads/main/.github/workflows/scripts/create-release/create_release.sh
           bash create_release.sh
