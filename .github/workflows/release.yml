@@ -4,34 +4,19 @@ on:
     branches: ["main"]
   workflow_dispatch:
 jobs:
-  # checks:
-  #   if: ${{ github.ref == 'refs/heads/main' }}
-  #   uses: ./.github/workflows/checks.yml
-  #   permissions:
-  #     contents: read
-  #     pull-requests: write
 
   create-release:
-    # needs: checks
     name: "Create Release"
     runs-on: ubuntu-latest
-
     permissions:
       contents: write
-
     steps:
       - uses: actions/checkout@v7
-      - name: Reserve version tag
+      - name: Update Version
         id: version
         run: bash .github/workflows/update_version.sh
       - name: Create Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          if gh release view "$VERSION" > /dev/null 2>&1; then
-            echo "Release $VERSION already exists"
-            exit 0
-          fi
-          gh release create "$VERSION" --verify-tag --title "Release $VERSION" --generate-notes --latest
-
+        run: bash .github/workflows/create_release.sh
