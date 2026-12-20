@@ -4,7 +4,8 @@ on:
   workflow_call:
 
 env:
-  URL: https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/heads/main/.github/workflows/scripts/create-release/
+  REFS: refs/heads/main
+  URL: https://raw.githubusercontent.com/d4rkr0n1n/actions/${REFS}/.github/workflows/scripts/create-release/
 
 jobs:
   create-release:
