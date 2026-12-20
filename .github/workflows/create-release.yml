@@ -15,10 +15,6 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v7
-      - name: Set Variable
-        run: |
-          echo "$URL/test"
-
       - name: Update Version
         id: version
         run: |
