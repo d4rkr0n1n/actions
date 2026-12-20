@@ -23,7 +23,6 @@ jobs:
         id: version
         run: |
           echo "Current tags:"
-          git tag v0.0.1
           git tag --sort=committerdate
           echo "version=$(git tag --sort=committerdate | tail -n 1)" >> $GITHUB_OUTPUT
       - name: Create Release
@@ -31,10 +30,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          echo $VERSION
-          # if gh release view "$VERSION" > /dev/null 2>&1; then
-          #   echo "Release $VERSION already exists"
-          #   exit 0
-          # fi
-          # gh release create "$VERSION" --verify-tag --title "Release $VERSION" --generate-notes --latest
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            echo "Release $VERSION already exists"
+            exit 0
+          fi
+          gh release create "$VERSION" --verify-tag --title "Release $VERSION" --generate-notes --latest
 
