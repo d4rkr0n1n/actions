@@ -18,11 +18,12 @@ jobs:
 
     permissions:
       contents: write
+
     steps:
       - uses: actions/checkout@v7
       - name: Reserve version tag
         id: version
-        run: .github/workflows/update_version.sh
+        run: bash .github/workflows/update_version.sh
       - name: Create Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
