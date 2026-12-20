@@ -24,8 +24,8 @@ jobs:
         run: |
           git fetch --tags
           git tag --sort=committerdate
-          python .github/workflows/get_next_version.py $(git tag --sort=committerdate | tail -n 1)
-          echo "version=$(git tag --sort=committerdate | tail -n 1)" >> $GITHUB_OUTPUT
+          # python .github/workflows/get_next_version.py $(git tag --sort=committerdate | tail -n 1)
+          echo "version=$(python .github/workflows/get_next_version.py $(git tag --sort=committerdate | tail -n 1))" >> $GITHUB_OUTPUT
       - name: Create Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
