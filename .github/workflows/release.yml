@@ -22,10 +22,9 @@ jobs:
       - name: Reserve version tag
         id: version
         run: |
-          echo "Current tags:"
           git fetch --tags
           git tag --sort=committerdate
-          pwd
+          python .github/workflows/get_next_version.py $(git tag --sort=committerdate | tail -n 1)
           echo "version=$(git tag --sort=committerdate | tail -n 1)" >> $GITHUB_OUTPUT
       - name: Create Release
         env:
