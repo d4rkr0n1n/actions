@@ -6,6 +6,7 @@ on:
 
 jobs:
   create-release:
+    name: "Create Release"
     permissions:
       contents: write
     uses: ./.github/workflows/create-release.yml
