@@ -1,0 +1,9 @@
+name: CICD
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  create-release:
+    uses: create-release/release.yml@v0.0.5
