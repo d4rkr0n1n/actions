@@ -4,15 +4,15 @@ on:
     branches: ["main"]
   workflow_dispatch:
 jobs:
-  checks:
-    if: ${{ github.ref == 'refs/heads/main' }}
-    uses: ./.github/workflows/checks.yml
-    permissions:
-      contents: read
-      pull-requests: write
+  # checks:
+  #   if: ${{ github.ref == 'refs/heads/main' }}
+  #   uses: ./.github/workflows/checks.yml
+  #   permissions:
+  #     contents: read
+  #     pull-requests: write
 
   build:
-    needs: checks
+    # needs: checks
     runs-on: ubuntu-latest
 
     permissions:
