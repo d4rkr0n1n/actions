@@ -5,7 +5,7 @@ on:
 
 # Replace refs/heads/main with the desired branch or tag
 env:
-  URL: https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/heads/main/.github/workflows/scripts/create-release/
+  URL: https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/heads/main/.github/workflows/scripts/create-release
 
 jobs:
   create-release:
@@ -22,13 +22,13 @@ jobs:
       - name: Update Version
         id: version
         run: |
-          curl -o update_version.sh $REPO_URL/update_version.sh
-          curl -o get_next_version.py $REPO_URL/get_next_version.py
+          curl -o update_version.sh "$URL/update_version.sh"
+          curl -o get_next_version.py "$URL/get_next_version.py"
           bash update_version.sh
       - name: Create Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          curl -o create_release.sh $REPO_URL/create_release.sh
+          curl -o create_release.sh "$URL/create_release.sh"
           bash create_release.sh
