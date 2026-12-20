@@ -5,7 +5,7 @@ on:
 
 # Replace refs/heads/main with the desired branch or tag
 env:
-  REPO_URL: https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/heads/main/.github/workflows/scripts/create-release/
+  URL: https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/heads/main/.github/workflows/scripts/create-release/
 
 jobs:
   create-release:
