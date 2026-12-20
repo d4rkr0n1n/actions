@@ -2,7 +2,10 @@ name: Release
 
 on:
   workflow_call:
-     
+
+env:
+  URL: https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/heads/main/.github/workflows/scripts/create-release/
+
 jobs:
   create-release:
     name: "Create Release"
@@ -13,7 +16,6 @@ jobs:
       - uses: actions/checkout@v7
       - name: Set Variable
         run: |
-          echo "URL=https://raw.githubusercontent.com/d4rkr0n1n/actions/refs/heads/main/.github/workflows/scripts/create-release/" >> $GITHUB_ENV
           echo $URL
 
       - name: Update Version
