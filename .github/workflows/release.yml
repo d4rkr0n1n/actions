@@ -27,6 +27,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          echo $VERSION
           if gh release view "$VERSION" > /dev/null 2>&1; then
             echo "Release $VERSION already exists"
             exit 0
